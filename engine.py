@@ -130,7 +130,9 @@ class AfterEffectsEngine(sgtk.platform.Engine):
         # Python processes that get spawned. By setting it at the top, it'll be
         # propagated down to any of After Effects's subprocesses.
         if "TANK_CONTEXT" in os.environ:
-            self.adobe.dollar.setenv("TANK_CONTEXT", new_context.serialize())
+            self.adobe.dollar.setenv(
+                "TANK_CONTEXT", new_context.serialize(use_json=True)
+            )
 
     ############################################################################
     # engine initialization
@@ -1764,9 +1766,9 @@ class AfterEffectsEngine(sgtk.platform.Engine):
 
             serial_cache = dict()
             for k, v in self._CONTEXT_CACHE.items():
-                serial_cache[k] = v.serialize()
+                serial_cache[k] = v.serialize(use_json=True)
 
-            self.logger.debug("Storing context cache: %s" % serial_cache)
+            self.logger.debug("Storing context cache for: %s" % list(serial_cache))
             self.__settings_manager.store(
                 self._CONTEXT_CACHE_KEY,
                 serial_cache,
